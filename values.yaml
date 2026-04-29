@@ -1,0 +1,40 @@
+replicaCount: 2
+
+image:
+  repository: nginxdemos/hello
+  tag: "0.4"
+  pullPolicy: IfNotPresent
+
+service:
+  port: 80
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 300m
+    memory: 256Mi
+
+hpa:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 8
+  targetCPUUtilizationPercentage: 70
+
+istio:
+  enabled: true
+
+  # For direct IP access, keep host "*"
+  host: "*"
+
+  # URL prefix to route (example: http://<INGRESS_IP>/web)
+  pathPrefix: "/web"
+
+  # Name of Gateway object (we create gateway.yaml in same chart)
+  gatewayName: "simple-web-gateway"
+
+  # IMPORTANT: selector must match your ingress gateway labels
+  # You showed label: istio=ingressgateway
+  gatewaySelectorKey: "istio"
+  gatewaySelectorValue: "ingressgateway"
